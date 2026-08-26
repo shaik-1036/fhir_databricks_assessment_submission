@@ -86,7 +86,7 @@ The workflow contains no parameters:
 
 Patient ingestion -> Encounter ingestion -> Observation ingestion -> Condition ingestion -> Bronze -> Silver -> Gold.
 
-Replace the placeholder notebook paths/cluster settings in `databricks/workflows/fhir_metadata_incremental_job.json` when importing the job.
+Replace the placeholder notebook paths/cluster settings in `databricks/workflows/fhir_metadata_incremental_job.yml` when importing the job.
 
 ## Important implementation note
 
