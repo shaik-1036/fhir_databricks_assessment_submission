@@ -184,6 +184,7 @@ silver_processing
 └───────────────────────┘
 ```
 
+![FHIR Databricks Workflow DAG](/docs/images/final_job_image.png)
 ---
 
 ## 6. Initial Load
