@@ -1,0 +1,59 @@
+resources:
+  jobs:
+    FHIR_ANALYTICS_PIPELINE:
+      name: FHIR_ANALYTICS_PIPELINE
+      tasks:
+        - task_key: 01_patient_ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/shaikallabakash453@gmail.com/GitHub/fhir-anlaytics-project-assessment/notebooks/01_ingestion/01_patient_ingestion
+            source: WORKSPACE
+          environment_key: Default
+        - task_key: 02_encounter_ingestion
+          depends_on:
+            - task_key: 01_patient_ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/shaikallabakash453@gmail.com/GitHub/fhir-anlaytics-project-assessment/notebooks/01_ingestion/02_encounter_ingestion
+            source: WORKSPACE
+          environment_key: Default
+        - task_key: 03_observation_ingestion
+          depends_on:
+            - task_key: 02_encounter_ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/shaikallabakash453@gmail.com/GitHub/fhir-anlaytics-project-assessment/notebooks/01_ingestion/03_observation_ingestion
+            source: WORKSPACE
+          environment_key: Default
+        - task_key: 04_condition_ingestion
+          depends_on:
+            - task_key: 03_observation_ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/shaikallabakash453@gmail.com/GitHub/fhir-anlaytics-project-assessment/notebooks/01_ingestion/04_condition_ingestion
+            source: WORKSPACE
+          environment_key: Default
+        - task_key: bronze_layer
+          depends_on:
+            - task_key: 04_condition_ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/shaikallabakash453@gmail.com/GitHub/fhir-anlaytics-project-assessment/notebooks/02_bronze/bronze_layer
+            source: WORKSPACE
+          environment_key: Default
+        - task_key: silver_layer
+          depends_on:
+            - task_key: bronze_layer
+          notebook_task:
+            notebook_path: /Workspace/Users/shaikallabakash453@gmail.com/GitHub/fhir-anlaytics-project-assessment/notebooks/03_silver/silver_layer
+            source: WORKSPACE
+          environment_key: Default
+        - task_key: gold_layer
+          depends_on:
+            - task_key: silver_layer
+          notebook_task:
+            notebook_path: /Workspace/Users/shaikallabakash453@gmail.com/GitHub/fhir-anlaytics-project-assessment/notebooks/04_gold/gold_layer
+            source: WORKSPACE
+          environment_key: Default
+      queue:
+        enabled: true
+      environments:
+        - environment_key: Default
+          spec:
+            environment_version: "5"
+      performance_target: PERFORMANCE_OPTIMIZED
