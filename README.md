@@ -1,4 +1,4 @@
-# FHIR Healthcare Analytics — Databricks
+# FHIR Analytics — Databricks Assessment
 
 ## Project Overview
 
